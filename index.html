@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تیونر زنده و راهنمای کوک موسیقی دستگاهی ایران">
+<title>پرده | کوک موسیقی ایرانی</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="pitch.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="./"><span class="logo" aria-hidden="true">≋</span><span>پرده<small>کوک موسیقی ایرانی</small></span></a><div class="calendar"><b id="clock"></b><span id="dates"></span></div></header>
+<main class="wrap">
+<section class="hero"><p>تیونر موسیقی دستگاهی ایران</p><h1>سازت را <em>کوک کن.</em></h1><p>نت را بزن و اختلافش را با نت هدف، همان لحظه ببین.</p></section>
+<div class="studio">
+<section class="panel tuner" aria-label="تیونر زنده">
+<div class="bar"><h2>تیونر زنده</h2><span id="live" class="pill">میکروفون خاموش</span></div>
+<div class="dial">
+<div class="arc" aria-hidden="true"></div>
+<div class="ticks" id="ticks" aria-hidden="true"></div>
+<div id="needle" class="needle" aria-hidden="true"></div>
+<div class="read"><b id="note">—</b><span id="freq" dir="ltr">— Hz</span></div>
+</div>
+<div class="meter-label"><span>زیرتر از هدف</span><b id="cents" dir="ltr">— cent</b><span>بم‌تر از هدف</span></div>
+<canvas id="wave" aria-hidden="true"></canvas>
+<p id="targetNote"></p>
+<p id="status" role="status">برای شروع، میکروفون را روشن کن.</p>
+<div class="actions"><button type="button" class="primary" id="mic">روشن کردن میکروفون</button><button type="button" id="tone" disabled>پخش نت هدف</button></div>
+<label class="device">ورودی صدا<select id="device"><option value="">ورودی پیش‌فرض دستگاه</option></select></label>
+</section>
+<aside class="panel controls">
+<h2>تنظیم کوک</h2>
+<label>ساز<select id="instrument"><option value="free">آزاد</option><option value="tar">تار</option><option value="setar">سه‌تار</option><option value="kamanche">کمانچه</option><option value="violin">ویولن</option></select></label>
+<label>دستگاه یا آواز<select id="mode"></select></label>
+<div class="split"><label>نت پایهٔ الگو<select id="root"></select></label><label>اکتاو الگو<select id="octave"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label></div>
+<label id="variantRow" hidden><span>درجهٔ پنجم شور</span><select id="variant"><option value="700">بکار</option><option value="650">کرن</option></select></label>
+<div class="split"><label>لا مرجع (هرتز)<input id="a4" type="number" min="415" max="466" value="440" step="0.1"></label><label>کرن و سری (سِنت)<input id="micro" type="number" min="25" max="75" value="50" step="1"></label></div>
+<div id="stringSection" hidden><label>کوک سیم‌ها<select id="preset"></select></label><div id="strings" class="tiles"></div><details><summary>تنظیم دستی نت سیم‌ها</summary><div id="edits" class="edits"></div></details></div>
+<label>تشخیص خودکار<select id="auto"><option value="quarter">ربع‌پرده‌ای</option><option value="chromatic">کروماتیک نیم‌پرده‌ای</option><option value="mode">نت‌های الگوی انتخابی</option></select></label>
+<label>نام‌گذاری نت خودکار<select id="spelling"><option value="koron">ترجیح کرن و بمل</option><option value="sori">ترجیح سری و دیز</option></select></label>
+</aside>
+</div>
+<section class="panel scale"><div class="bar"><h2 id="scaleTitle">نت‌های الگو</h2><button id="unlock" type="button" hidden>لغو قفل نت</button></div><p id="modeText"></p><div id="degrees" class="tiles"></div><p>برای قفل کردن نت هدف، روی آن بزن. هر ۱۰۰ سِنت یک نیم‌پرده است.</p></section>
+<details class="panel guide"><summary>راهنمای کوک و منابع</summary>
+<ol><li>در محیط آرام، میکروفون را روشن و ورودی موردنظر را انتخاب کن. هر بار یک سیم یا یک نت را به‌تنهایی و یکنواخت بزن.</li><li>روی نت یا سیم هدف بزن تا قفل شود. عدد منفی یعنی صدای ساز بم‌تر است و باید زیرترش کنی. عدد مثبت یعنی صدای ساز زیرتر است و باید بم‌ترش کنی. با هدف قفل‌شده، محدودهٔ سبز تا ۳ سِنت اختلاف را نشان می‌دهد. در تشخیص آزاد، عدد سِنت نسبت به نزدیک‌ترین نت است. پس از قطع صدا، آخرین اندازه‌گیری تا حدود ۲٫۴ ثانیه روی صفحه می‌ماند.</li><li>پخش نت هدف موقتاً خواندن میکروفون را متوقف می‌کند. پس از پایان صدا دوباره ساز بزن.</li><li>کرن و سری به‌صورت پیش‌فرض ۵۰ سِنت تنظیم شده‌اند و اندازه‌شان قابل تغییر است. برای اختلاف دقیق یک سیم یا نت با مرجع، مقدار جابه‌جایی بر حسب سِنت را وارد کن.</li></ol>
+<p>الگوها مجموعهٔ نت‌های مرجع برای تمرین کوک‌اند. نت‌های متغیر، شاهد و فرودِ هر گوشه و اندازهٔ فواصل می‌توانند با روایت ردیف و شیوهٔ اجرا فرق کنند. در آوازها و بعضی دستگاه‌ها، پایهٔ جدول مبنای نمایش فواصلِ مشترک است.</p>
+<div class="split adjust"><label>جابه‌جایی نت قفل‌شده (سِنت)<input id="offset" type="number" min="-49" max="49" value="0" step="1" disabled></label></div>
+<p>صدا روی دستگاه خودت پردازش می‌شود. در برخی گوشی‌ها انتخاب ورودی تابع تنظیمات سیستم است.</p>
+<p><a href="https://lilypond.org/doc/v2.26/Documentation/notation/persian-classical-music">الگوهای موسیقی ایرانی در LilyPond</a> · <a href="https://www.iranicaonline.org/articles/shur-modal-system/">شور در ایرانیکا</a> · <a href="https://pub.dega-akustik.de/DAGA_2016/data/articles/000246.pdf">کوک تار</a> · <a href="https://revistas.ufg.br/musica/article/download/80795/42044/407336">کوک سازهای ایرانی</a> · <a href="https://www.conforg.fr/isma2014/cdrom/data/articles/000082.pdf">کوک کمانچه</a></p>
+</details>
+</main><footer class="wrap">پرده · تیونر سازهای ایرانی</footer>
+</body></html>
